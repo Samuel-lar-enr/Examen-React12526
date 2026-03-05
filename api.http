@@ -1,0 +1,74 @@
+### ============================================================
+### API PS4 Game Store — pruebas rápidas
+### Backend local por defecto: http://localhost:1496/api
+### ============================================================
+
+@baseUrl = http://192.168.50.120:1496/api
+@email = alumno@test.com
+@password = 123456
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJhbHVtbm8iLCJlbWFpbCI6ImFsdW1ub0B0ZXN0LmNvbSIsImlhdCI6MTc3MTU3NzcwNiwiZXhwIjoxNzcxNjY0MTA2fQ.BhgLkfWbMq_7GANJhMotcgFdPimlyr3ZWPIREccchH8
+
+### Health
+GET {{baseUrl}}/health
+
+### ============================================================
+### AUTH
+### ============================================================
+
+### Login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "password": "{{password}}"
+}
+
+### Usuario actual (requiere token)
+GET {{baseUrl}}/auth/me
+Authorization: Bearer {{token}}
+
+### ============================================================
+### GAMES
+### ============================================================
+
+### Listado paginado
+GET {{baseUrl}}/games?page=1&limit=12
+
+### Búsqueda
+GET {{baseUrl}}/games?search=dark&limit=6
+
+### Detalle de juego
+GET {{baseUrl}}/games/1
+
+### Eliminar juego (requiere token)
+DELETE {{baseUrl}}/games/999
+Authorization: Bearer {{token}}
+
+### ============================================================
+### FAVORITOS (todas requieren token)
+### ============================================================
+
+### Listar favoritos
+GET {{baseUrl}}/favorites
+Authorization: Bearer {{token}}
+
+### Añadir a favoritos
+POST {{baseUrl}}/favorites/20
+Authorization: Bearer {{token}}
+
+### Quitar de favoritos
+DELETE {{baseUrl}}/favorites/1
+Authorization: Bearer {{token}}
+
+### ============================================================
+### IA
+### ============================================================
+
+### Recomendaciones con Ollama proxy
+POST {{baseUrl}}/ai/recommend
+Content-Type: application/json
+
+{
+  "title": "Dark Devotion"
+}
